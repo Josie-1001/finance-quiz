@@ -1,0 +1,33 @@
+{
+  "name": "财务管理考试题库",
+  "short_name": "财务题库",
+  "description": "考点带背、客观题、计算分析题和简答题背诵稿",
+  "lang": "zh-CN",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7fbfa",
+  "theme_color": "#f7fbfa",
+  "icons": [
+    {
+      "src": "./app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "计算分析题",
+      "short_name": "计算题",
+      "url": "./#calc"
+    }
+  ]
+}
