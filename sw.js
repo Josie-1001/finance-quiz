@@ -1,8 +1,8 @@
 'use strict';
 const prefix = 'finance-quiz-';
-const name = prefix + '344cbc95cfa36c13';
+const name = prefix + '0271cdb9fbb4022c';
 const base = self.registration.scope;
-const pages = ['./', './short-answers.pdf', './manifest.webmanifest', './app-192.png', './app-512.png', './touch-icon.png'].map(file => new URL(file,base).href);
+const pages = ['./', './short-answers.pdf', './manifest.webmanifest', './app-192.png', './app-512.png', './touch-icon.png', './recite.html', './recite.pdf'].map(file => new URL(file,base).href);
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache = await caches.open(name);
@@ -17,8 +17,8 @@ self.addEventListener('activate',event=>{
     await self.clients.claim();
   })());
 });
-// Some mobile PDF readers request one byte range at a time.
-async function pdfPart(stored,range){
+// Mobile PDF and audio readers may request one byte range at a time.
+async function mediaPart(stored,range,type){
   const hit=/^bytes=(\d*)-(\d*)$/.exec(range);
   if(!hit||(!hit[1]&&!hit[2]))return stored;
   const bytes=await stored.arrayBuffer(), length=bytes.byteLength;
@@ -26,7 +26,7 @@ async function pdfPart(stored,range){
   const end=hit[1]&&hit[2]?Math.min(Number(hit[2]),length-1):length-1;
   if(start>end||start>=length) return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+length}});
   return new Response(bytes.slice(start,end+1),{status:206,
-    headers:{'Content-Type':'application/pdf','Accept-Ranges':'bytes','Content-Length':String(end-start+1),'Content-Range':'bytes '+start+'-'+end+'/'+length}});
+    headers:{'Content-Type':type,'Accept-Ranges':'bytes','Content-Length':String(end-start+1),'Content-Range':'bytes '+start+'-'+end+'/'+length}});
 }
 self.addEventListener('fetch',event=>{
   const req=event.request;
@@ -34,13 +34,21 @@ self.addEventListener('fetch',event=>{
   const u=new URL(req.url);
   u.hash='';u.search='';
   const address=u.href===base+'index.html'?base:u.href;
-  if(!pages.includes(address))return;
+  const voice=address.startsWith(base) && /^voice\/(0[1-9]|10)\.mp3$/.test(address.slice(base.length));
+  if(!pages.includes(address)&&!voice)return;
   event.respondWith((async()=>{
-    let cached;
-    try{ cached=await (await caches.open(name)).match(address) }catch(_){}
+    let cache,cached;
+    try{cache=await caches.open(name);cached=await cache.match(address)}catch(_){}
+    if(!cached&&voice){
+      // Request only the track the student actually starts.
+      try{
+        cached=await fetch(address);
+        if(cached.status===200&&cache){try{await cache.put(address,cached.clone())}catch(_){}}
+      }catch(_){return fetch(req)}
+    }
     if(!cached)return fetch(req);
     const range=req.headers.get('Range');
-    if(address===pages[1]&&range)return pdfPart(cached,range);
+    if(cached.status===200&&range&&(voice||address.endsWith('.pdf')))return mediaPart(cached,range,voice?'audio/mpeg':'application/pdf');
     return cached;
   })());
 });

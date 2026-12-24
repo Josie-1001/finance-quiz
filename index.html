@@ -727,8 +727,8 @@ select.calc-answer.long { width:9.1em }
 }
 @media screen {
   html { -webkit-text-size-adjust:100%; text-size-adjust:100% }
-  #quickPdf { display:inline-flex; justify-content:center; align-items:center; min-height:44px; gap:var(--space-2xs); padding-inline:var(--space-xs); white-space:nowrap; font-size:var(--text-sm); color:var(--color-deep); text-decoration:none; font-weight:600; line-height:1.4; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
-  #quickPdf:active { background:var(--color-wash) }
+  #quickRecite { display:inline-flex; justify-content:center; align-items:center; min-height:44px; gap:var(--space-2xs); padding-inline:var(--space-xs); white-space:nowrap; font-size:var(--text-sm); color:var(--color-deep); text-decoration:none; font-weight:600; line-height:1.4; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+  #quickRecite:active { background:var(--color-wash) }
   .bottom-bar { padding-inline:max(.25rem,env(safe-area-inset-left)) max(.25rem,env(safe-area-inset-right)) }
   #calcFilter, .find input, .lesson-select, .calc-answer { font-size:max(16px,1rem) }
   .calc-entry { scroll-margin-block:5rem 6rem }
@@ -737,15 +737,15 @@ select.calc-answer.long { width:9.1em }
 }
 @media screen and (max-width:35rem) {
   .bottom-bar { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding-top:5px }
-  .bottom-bar button, #quickPdf { position:relative; flex-flow:column nowrap; gap:3px; min-height:50px; min-width:0; width:100%; font-size:.8125rem; line-height:1.35; padding:0; border-radius:var(--radius-sm) }
-  .bottom-bar button .icon, .bottom-bar .launch-calc .icon, #quickPdf .icon { display:block; width:21px; height:21px; stroke-width:1.8 }
+  .bottom-bar button, #quickRecite { position:relative; flex-flow:column nowrap; gap:3px; min-height:50px; min-width:0; width:100%; font-size:.8125rem; line-height:1.35; padding:0; border-radius:var(--radius-sm) }
+  .bottom-bar button .icon, .bottom-bar .launch-calc .icon, #quickRecite .icon { display:block; width:21px; height:21px; stroke-width:1.8 }
   #mobileProgress { position:absolute; clip-path:inset(50%); height:1px; width:1px; overflow:hidden }
   #mobileMarks { position:absolute; top:0; left:calc(50% + 6px); z-index:1; min-width:1.15rem; padding-inline:.2rem; font-weight:600; font-size:.69rem; line-height:1.35; border-radius:1rem; color:var(--color-paper); background:var(--color-flag) }
   #mobileMarks:empty,#mobileMarks[data-total="0"] { display:none }
   html:not(.calc-mode) body { padding-bottom:calc(74px + env(safe-area-inset-bottom)) }
 }
 @media screen and (min-width:35.01rem) and (max-width:59.999rem) {
-  .bottom-bar button, #quickPdf { padding-inline:.25rem; font-size:.9375rem; min-height:48px }
+  .bottom-bar button, #quickRecite { padding-inline:.25rem; font-size:.9375rem; min-height:48px }
 }
 @media screen and (min-width:60rem) and (pointer:coarse) {
   .calc-num { min-height:44px }
@@ -820,6 +820,7 @@ select.calc-answer.long { width:9.1em }
       <button data-scope="marks"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>我的标记<span id="bookcount">0</span></button>
     </nav>
     <div class="exam-materials">
+      <a id="launchRecite" href="./recite.html" style="grid-column:1/-1" aria-label="简答题带背，逐句跟读和自测"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>简答题带背<span>10 题</span></a>
       <button id="launchCalc" class="launch-calc" type="button" aria-label="计算分析题，共 35 题"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg>计算题<span>35</span></button>
       <a href="./short-answers.pdf" target="_blank" rel="noopener" aria-label="打开简答题背诵稿 PDF"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>简答题<span>PDF</span></a>
     </div>
@@ -3898,7 +3899,7 @@ select.calc-answer.long { width:9.1em }
   <button id="menu" aria-haspopup="dialog" aria-controls="rail"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>目录</button>
   <button id="sheetTrigger" aria-haspopup="dialog" aria-controls="rail"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>答题卡 <span id="mobileProgress"></span></button>
   <button type="button" class="launch-calc" id="calcMobile" aria-label="计算分析题"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg>计算题</button>
-  <a id="quickPdf" href="./short-answers.pdf" target="_blank" rel="noopener" aria-label="打开简答题背诵稿 PDF"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>简答题</a>
+  <a id="quickRecite" href="./recite.html" aria-label="简答题带背和背诵稿"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>简答题</a>
   <button id="quickMarks" aria-label="我的标记"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>标记 <span id="mobileMarks"></span></button>
 </div>
 <dialog id="drawer" aria-label="章节目录与答题卡"></dialog>
@@ -3906,6 +3907,8 @@ select.calc-answer.long { width:9.1em }
   <div class="box-title"><h2 id="aboutTitle">题库说明</h2><button data-close class="square" aria-label="关闭题库说明"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <div class="explain">
     <p>第一、二、五、六、七、九、十、十一章共 390 题，按题面分值合计 498 分。各章沿用截图中的题号，章名按内容概括。</p>
+    <h3>简答题带背</h3>
+    <p>选“简答题带背”，先听一句跟着读一句。遮住答案后，看提示说出关键词，再只看题干复述。点“还不熟”，本轮会再练这道题。右上角可以打开原稿和两页速背纸。</p>
     <h3>计算分析题与简答题</h3>
     <p>点“计算题”可按 13 类考点或 7 个模拟组练习。35 题依课堂公布的范围自编，每题 10 分，每组 5 题。题目、公式、答题模板和答题步骤同时显示。中间计算保留精度，最终结果除不尽时保留两位小数。</p>
     <p>填写模板后点“核对填写”。全部空格通过，才会记为本题已通过。系统只核对填入的结果，卷面上的计算过程仍需自己写。计算记录、标记与客观题分开保存。点“简答题 PDF”可打开 10 道参考题的背诵稿。</p>
@@ -3919,7 +3922,7 @@ select.calc-answer.long { width:9.1em }
     <h3>复习方法</h3>
     <p>点选作答，点题号跳转，点书签标记。搜索覆盖所有章节的题干和选项。打印只包含当前筛选出的空白试题。</p>
     <h3>在手机和平板上复习</h3>
-    <p>在手机底栏或平板目录点“计算题”或“简答题”。iPhone 和 iPad 可用 Safari 的分享菜单选择“添加到主屏幕”，安卓可在浏览器菜单里选择“添加到主屏幕”或“安装应用”。</p>
+    <p>手机底栏点“简答题”可直接带背。要看完整 PDF，点“原稿”。iPhone 和 iPad 可用 Safari 的分享菜单选择“添加到主屏幕”，安卓可在浏览器菜单里选择“添加到主屏幕”或“安装应用”。</p>
     <p>作答、标记和带背进度保存在当前设备的浏览器里，不会上传或跨设备同步。清除网站数据会清除这些记录。</p>
     <p id="offlineNote">首次使用请保持联网，方便浏览器缓存复习资料。</p>
     <h3>原图校对</h3>
@@ -8738,7 +8741,7 @@ select.calc-answer.long { width:9.1em }
   if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
   navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'})
     .then(()=>navigator.serviceWorker.ready)
-    .then(()=>{if(note)note.textContent='本浏览器已缓存题库和简答题 PDF。离线时可从书签重新打开。';})
+    .then(()=>{if(note)note.textContent='本浏览器已缓存题库、简答题带背页和两份 PDF。跟读音频按需加载。';})
     .catch(()=>{});
 })();
 </script>

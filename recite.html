@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8fcfa">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="财务管理 10 道简答参考题。先听懂，再跟读，最后遮住答案自己说。">
+<title>简答题带背 · 财务管理考试题库</title>
+<link rel="icon" href="./app-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+/* 财务管理考试题库 · 沿用正文与章节目录的排版 */
+:root {
+  color-scheme:light; --paper:#f8fcfa; --white:#fff; --ink:#102722; --body:#264039; --sub:#4b655d;
+  --green:#00614e; --deep:#004c3b; --line:#d1e0da; --edge:#adcbc0; --tint:#e8f5ef;
+  --soft:#f0f7f3; --warm:#884514; --wheat:#fff1df; --bar:60px;
+  --font:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --pad:clamp(16px,4.2vw,42px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-block:calc(var(--bar) + 20px) 90px;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--font);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol{margin:0}button,a{color:var(--green);border-radius:6px;font:inherit;font-weight:500;border:0;background:none;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:44px;touch-action:manipulation;text-decoration:none;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}button:disabled{opacity:.46;cursor:default}
+button.primary{color:white;background:var(--green);padding:0 18px;font-weight:600;border:1px solid var(--green)}
+.secondary{background:var(--paper);border:1px solid var(--edge);color:var(--deep)}
+.symbols,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.ic{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.frame{width:100%;max-width:1116px;margin:auto;padding-left:max(env(safe-area-inset-left),var(--pad));padding-right:max(env(safe-area-inset-right),var(--pad))}
+header{background:var(--paper);position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.head,.docs,.rail-heading,.topline,.modes,#buttons,#pager,#playback{display:flex;justify-content:space-between;align-items:center}
+.head{height:var(--bar);gap:10px;font-size:.89rem}
+.head h1{font:800 clamp(18px,4.5vw,24px)/1.35 var(--serif);white-space:nowrap}
+#back{margin-right:4px}#back .ic{width:17px}
+.docs{gap:14px;color:var(--green)}.docs a{gap:4px;white-space:nowrap}.docs span,.docs .ic{display:none}
+.reference{color:var(--sub)}
+.rail-heading{font-size:.9rem;min-height:48px}
+.rail-heading h2{display:none;font-size:16px;color:var(--ink)}
+#choose .ic:last-child{width:15px}#choose[aria-expanded=true] .ic:last-child{transform:rotate(180deg)}
+#status{color:var(--sub);font-size:.84rem}
+progress{display:block;width:100%;height:4px;border:0;appearance:none;-webkit-appearance:none;background:var(--line);border-radius:8px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--green);border-radius:8px}
+progress::-moz-progress-bar{background:var(--green)}
+#directory{display:none;border-bottom:1px solid var(--line);padding-bottom:12px}#directory.open{display:block}
+#questions{display:flex;flex-direction:column;margin:12px 0}
+#questions button{justify-content:start;display:grid;grid-template-columns:24px minmax(0,1fr) 2rem;text-align:left;min-height:44px;padding-inline:8px;gap:5px;color:var(--body);font-size:.91rem;line-height:1.4}
+#questions button[aria-current]{background:var(--tint);color:var(--deep);font-weight:700}
+.qno,.qflag{font-size:.83rem;color:var(--sub)}
+.qflag{text-align:right;color:var(--green);font-weight:600}.qflag.later{color:var(--warm);font-size:.78rem}
+#due{border-block:1px solid var(--line);border-radius:0;display:flex;width:100%;font-size:.9rem;justify-content:start;gap:9px}
+.order,.notice,.reset{color:var(--sub);font-size:.83rem;line-height:1.75;margin-top:10px}.reset{margin:0;text-decoration:underline;text-underline-offset:3px}
+#workspace{min-width:0;padding-block:9px calc(18px + env(safe-area-inset-bottom))}
+#storage,#soundWarning{padding:8px 12px;background:var(--wheat);font-size:.86rem;color:var(--warm)}
+.topline{gap:6px;min-height:44px}
+#number{color:var(--green);font-size:.9rem;font-weight:700;white-space:nowrap}
+.modes{gap:16px;font-size:.875rem}
+.modes button{min-height:44px;border-radius:0;color:var(--sub);border-bottom:2px solid transparent;white-space:nowrap}
+.modes [aria-pressed=true]{border-color:var(--green);color:var(--deep);font-weight:700}
+#question,#done h2{font:800 clamp(21px,3.1vw,29px)/1.48 var(--serif);margin:15px 0 12px;text-wrap:pretty;outline:none}
+.explain{font-size:1.02rem;color:var(--body);line-height:1.82;margin-bottom:15px;text-wrap:pretty}
+.hook{padding:13px 16px;background:var(--tint);border-left:3px solid var(--green);color:var(--deep);border-radius:0 7px 7px 0;margin:4px 0 12px}
+.hook b{font-size:1.1rem;line-height:1.65;letter-spacing:.01em;display:block;text-wrap:pretty}
+.hook small{font-size:.8rem;color:var(--green);display:block;margin-bottom:4px;font-weight:600}
+.lead{margin:16px 0 12px;color:var(--body);font-size:.94rem;line-height:1.7}
+.map{list-style:none;padding:0}
+.point{position:relative;padding:9px 0 12px;border-bottom:1px solid var(--line);background:transparent}
+.point:last-child{border-bottom:0}
+.point-key{display:flex;align-items:center;gap:10px;min-height:30px;line-height:1.5}
+.point-key .ic{width:17px;height:17px;color:var(--sub)}
+.tag{font-size:.9rem;color:var(--sub)}
+.term{font-size:1.05rem;color:var(--deep);font-weight:700}
+.point-meaning{color:var(--body);font-size:1rem;line-height:1.72;overflow-wrap:anywhere;text-wrap:pretty;margin-top:2px}
+.point .lineplay{position:absolute;top:2px;right:0;color:var(--sub);min-width:44px;min-height:44px}
+.point .lineplay .ic{width:17px;height:17px}
+.point.active{border-radius:6px;box-shadow:0 0 0 7px var(--tint);background:var(--tint);border-color:transparent}
+.hook.active{box-shadow:0 0 0 2px var(--green)}
+.point.active .lineplay{color:var(--green)}
+.point.your-turn{background:var(--wheat);box-shadow:0 0 0 7px var(--wheat)}
+.hook.your-turn{background:var(--wheat);box-shadow:0 0 0 2px var(--warm);border-color:var(--warm)}
+.point.your-turn .term,.point.your-turn .lineplay{color:var(--warm)}
+#lessonBody{padding-bottom:10px}
+.detail{font-size:.88rem;color:var(--sub);line-height:1.75;margin:14px 0 0}
+.detail strong{color:var(--green);margin-right:7px}
+#controls{position:sticky;z-index:3;bottom:0;background:var(--paper);padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#buttons{gap:12px}#buttons button{font-size:.96rem;min-height:48px;line-height:1.35;padding:0 8px;flex:1 1 0%;font-weight:600}
+#buttons .primary{flex-grow:1.1}#buttons .ic{width:17px;height:17px}
+#playback{gap:14px;color:var(--green);font-size:.85rem;margin:-8px 0 2px}
+#timing,#again{white-space:nowrap}
+#progress{flex:1;min-width:22px}
+#playback.wait{color:var(--warm)}#playback.wait progress::-webkit-progress-value{background:var(--warm)}
+#pager{margin-top:8px;font-size:.86rem;color:var(--sub)}
+#pager span{font-size:.78rem}
+#pager .ic{width:16px}
+.hintpoint{border-bottom:1px solid var(--line)}
+.peek{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;font-size:.97rem;align-items:center;justify-content:start;text-align:left;width:100%;min-height:66px;color:var(--body)}
+.peek .counter,.answer .counter{color:var(--sub);font-size:.9rem;font-weight:500}
+.peek .reveal{color:var(--green);font-size:.86rem;min-width:96px;line-height:1.6;text-align:center;padding:7px 9px;border:1px dashed var(--edge);border-radius:6px}
+.peek[aria-expanded=true] .reveal{font-weight:700;font-size:1rem;border-color:transparent;background:var(--tint)}
+.hintpoint .point-meaning{margin:0 0 14px 34px}
+.test{margin-block:24px;padding-block:32px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.test h3{color:var(--deep);font-size:1.1rem;margin-bottom:6px}
+.test p{color:var(--sub);line-height:1.85}
+.answer{display:grid;grid-template-columns:25px minmax(0,1fr);align-items:baseline;column-gap:7px;padding-block:12px;border-top:1px solid var(--line)}
+.answer .point-meaning{grid-column:2}
+.try-again{font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+#done{padding:25px 0}
+#done p{color:var(--body);margin:12px 0 30px;max-width:35em;line-height:1.9}
+#done a{margin-left:16px}
+dialog{max-width:min(calc(100% - 32px),420px);padding:24px;border:none;background:var(--paper);color:var(--ink);border-radius:12px}
+dialog h2{font-size:18px}dialog p{color:var(--body);font-size:.95rem;margin-block:12px 18px}dialog div{display:flex;justify-content:flex-end;gap:25px}
+dialog::backdrop{background:rgba(5,31,24,.45)}
+@media(max-width:364px){
+ .head{gap:6px;font-size:13px}.head h1{font-size:17px}.docs{gap:11px}
+ #back{gap:3px;margin-right:0}.modes{font-size:.82rem;gap:12px}#number{font-size:.84rem}
+ .point-key{gap:7px}.point .lineplay{right:-7px}
+ #buttons{gap:8px}#buttons button{font-size:.9rem}
+ .peek{grid-template-columns:20px minmax(0,1fr) auto}
+ #pager span{font-size:.72rem}
+}
+@media(min-width:40rem){
+ :root{--bar:70px}.head{justify-content:start;gap:20px}.head h1{padding-left:20px;border-left:1px solid var(--edge)}
+ .docs{margin-left:auto;gap:24px}.docs .ic,.docs span{display:inline}
+ #questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+ #workspace{padding-top:16px}.topline{padding-bottom:3px}#question{margin-block:18px 16px}
+ .modes{gap:26px;font-size:.95rem}
+ .explain{font-size:1.12rem;line-height:1.9;margin:0 0 20px}
+ .hook{padding:15px 20px;margin:0 0 17px}.hook small{font-size:.88rem}.hook b{font-size:1.2rem}
+ .point{padding-block:13px 16px}.point .lineplay{top:6px}.point-meaning{font-size:1.05rem}
+ .point-key{gap:15px}.tag{font-size:1rem}.term{font-size:1.1rem}
+ #controls{padding-block:17px}.detail{margin-bottom:8px}
+ .hintpoint .peek{min-height:74px}
+ #buttons{justify-content:start;gap:16px}
+ #buttons button{max-width:225px}
+}
+@media(min-width:60rem){
+ .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,4vw,62px)}
+ aside{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top));height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar) - env(safe-area-inset-top));align-self:start;overflow-y:auto;padding:28px 23px 28px 0;border-right:1px solid var(--line);scrollbar-width:thin}
+ #choose{display:none}.rail-heading h2,#directory,#questions{display:block}
+ #questions button{width:100%;min-height:46px;padding-inline:5px}
+ #directory{border:0}.order{margin-top:18px}#workspace{padding-top:28px}
+ .point{display:grid;grid-template-columns:14.75rem 1fr 2rem;gap:9px;align-items:baseline;padding-block:15px}
+ .point-key{min-width:0;gap:11px}.tag{font-size:.96rem}.term{font-size:1.05rem}.point .lineplay{top:10px;right:-5px}
+ #controls{position:static}
+ .answer{grid-template-columns:20px 110px minmax(0,1fr);gap:8px;padding-block:16px}
+ .answer .point-meaning{grid-column:3}
+}
+@media(hover:hover) and (pointer:fine){
+ a:hover,.reset:hover,.modes button:hover,.try-again:hover{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+ .lineplay:hover,#questions button:hover,.secondary:hover{background:var(--tint)}
+ button.primary:hover{background:var(--deep)}
+}
+@media print{
+ header,aside,#controls,#pager,.modes,.lineplay,.try-again,dialog{display:none!important}
+ body{background:white;color:black}
+ .frame{width:100%;padding:0} .point,.answer{break-inside:avoid}
+}
+#question,.hook b,.lead{text-wrap:balance}
+@media(max-width:59.999rem){body.menu-open #workspace{display:none}}
+@media(max-width:39.999rem){
+  .point-key{padding-right:34px}
+  #question{margin-top:11px}
+  .hook b{font-size:1.05rem}
+  .lead{font-size:.97rem}
+}
+#playback .ic{width:16px}
+@media(min-width:60rem) and (max-height:920px){
+ #controls{position:sticky;bottom:0}
+}
+@media (max-height:430px){#controls{position:static}header{position:static}}
+
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="s-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="s-doc" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8.5 12h7M8.5 16h7"/></symbol>
+<symbol id="s-list" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol>
+<symbol id="s-fold" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="s-sound" viewBox="0 0 24 24"><path d="M12 4 6 9H3v6h3l6 5zM16 9a4.4 4.4 0 0 1 0 6M19 6a8.6 8.6 0 0 1 0 12"/></symbol>
+<symbol id="s-play" viewBox="0 0 24 24"><path d="M6 4.5v15L19 12Z" fill="currentColor"/></symbol>
+<symbol id="s-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+<symbol id="s-next" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+<symbol id="s-tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" stroke-width="2.3"/></symbol>
+<symbol id="s-retry" viewBox="0 0 24 24"><path d="M5 10a8 8 0 1 1 1 8M4 5v6h6"/></symbol>
+<symbol id="s-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+<header><div class="frame head">
+ <a id="back" href="./" aria-label="返回财务管理考试题库"><svg class="ic" aria-hidden="true"><use href="#s-back"/></svg>题库</a>
+ <h1>简答题带背</h1>
+ <div class="docs">
+   <a href="./short-answers.pdf" class="reference" target="_blank" rel="noopener" aria-label="打开原版简答题背诵稿 PDF">原稿<span> PDF</span></a>
+   <a href="./recite.pdf" id="print" target="_blank" rel="noopener" aria-label="打开两页速背纸 PDF"><svg class="ic" aria-hidden="true"><use href="#s-doc"/></svg>速背纸<span> PDF</span></a>
+ </div>
+</div></header>
+<div class="frame layout">
+ <aside aria-label="简答题目录">
+  <div class="rail-heading">
+   <h2>参考题目录</h2>
+   <button id="choose" type="button" aria-expanded="false" aria-controls="directory"><svg class="ic" aria-hidden="true"><use href="#s-list"/></svg>选题<svg class="ic" aria-hidden="true"><use href="#s-fold"/></svg></button>
+   <span id="status" aria-live="polite"></span>
+  </div>
+  <progress max="10" value="0" aria-label="自评会背题数" id="count"></progress>
+  <div id="directory">
+   <nav id="questions" aria-label="按原题号选题"></nav>
+   <button id="due" type="button">复习还不熟的题</button>
+   <p class="order">第一次从第 7 题开始，先练短的。题号与课堂参考题一致。</p>
+   <p class="notice">进度保存在这台设备的浏览器里。</p>
+   <button id="reset" class="reset" type="button">重开一轮</button>
+  </div>
+ </aside>
+ <main id="workspace">
+  <noscript>跟读和自测需要启用 JavaScript。也可以直接点上方的速背纸。</noscript>
+  <p id="storage" role="alert" hidden>浏览器暂时无法保存，当前页面仍可以试背。</p>
+  <article id="lesson">
+   <div class="topline">
+    <strong id="number"></strong>
+    <nav class="modes" aria-label="选择背诵方式">
+     <button type="button" data-step="read">跟读</button>
+     <button type="button" data-step="hint">看提示背</button>
+     <button type="button" data-step="solo">只看题背</button>
+    </nav>
+   </div>
+   <h2 id="question" tabindex="-1"></h2>
+   <div id="lessonBody"></div>
+   <div id="controls">
+     <div id="playback" hidden>
+       <span id="timing"></span>
+       <progress id="progress" max="100" value="0" aria-label="跟读进度"></progress>
+       <button id="again" type="button" aria-label="重新播放整题">从头听</button>
+     </div>
+     <div id="soundWarning" role="status" hidden>音频暂时播放不了。可以先照着短句读，联网后再试。</div>
+     <div id="buttons"></div>
+   </div>
+   <nav id="pager" aria-label="按照原题编号切换">
+    <button id="prev" type="button"><svg class="ic" aria-hidden="true"><use href="#s-back"/></svg>上一题</button>
+    <span>参考答案 · 每题 5 分</span>
+    <button id="next" type="button">下一题<svg class="ic" aria-hidden="true"><use href="#s-next"/></svg></button>
+   </nav>
+  </article>
+  <section id="done" hidden>
+   <h2 tabindex="-1">10 道题都能说出来了</h2>
+   <p>先休息 10 分钟。再练时，只看题干，先说关键词，再给每个词补一句。第二天优先回想今天卡住过的题。</p>
+   <button id="againAll" type="button" class="primary">只看题干再练一轮</button>
+   <a href="./">返回题库</a>
+  </section>
+  <p id="alert" class="sr" aria-live="polite"></p>
+ </main>
+</div>
+<dialog id="restart" aria-labelledby="rtTitle">
+ <h2 id="rtTitle">重新练这 10 道题？</h2>
+ <p>仅清除简答题的自评和练习顺序。章节带背、计算题和客观题记录都会保留。</p>
+ <div><button type="button" id="cancel" autofocus>取消</button><button type="button" class="primary" id="confirm">重新开始</button></div>
+</dialog>
+<audio id="voice" preload="none" playsinline></audio>
+<script type="application/json" id="content">[{"name":"股东财富最大化","brief":"股东财富最大化比利润最大化好在哪？","story":"两家店都赚了 10 万。你投了多少钱？等了多久？有没有冒险？这些只看利润都看不出。","hook":"投多少，等多久，风险多大，能否长久，怎么考核？","lines":[["投多少","投入与产出","能把股东投入的资本与取得的回报联系起来。"],["等多久","时间价值","同样的收益，越早取得，现值越高。股价能反映这一点。"],["风险多大","风险因素","风险越大，股东要求的回报率越高，这会影响股价。"],["能否长久","长期发展","股价还受未来收益影响，有助于避免短期行为。"],["怎么考核","便于量化","上市公司股价可观察，便于考核和奖惩。"]],"note":"先说“股东财富可以用所持股票的市值衡量”，再按五个问题往下答。","id":1,"question":"与利润最大化目标相比，以股东财富最大化作为企业财务管理目标的优点有哪些？","audio":"./voice/01.mp3","times":[[0.15,5.447,10.956],[10.956,16.603,22.476],[22.476,29.88,36.68],[36.68,43.065,49.705],[49.705,55.768,62.073],[62.073,67.643,72.143]]},{"name":"年金的概念和种类","brief":"什么是年金？有哪四种？","story":"每月都存 500 元。月末存、月初存、过两年再开始存，区别在时间。","hook":"钱一样，间隔一样。期末普通，期初先付，先等递延，一直付叫永续。","lines":[["哪两个相同","年金","每隔相同时间，收付相同金额的一系列款项。"],["每期期末","普通年金","每期期末等额收付，又叫后付年金。"],["每期期初","先付年金","每期期初等额收付，又叫预付年金。"],["先等几期","递延年金","先空几期，以后再定期等额收付。"],["一直收付","永续年金","没有到期日，一直定期等额收付。"]],"note":"年金也可以按月发生。“相同的时间间隔”和“相同的金额”都要写。","id":2,"question":"简述年金的概念和种类。","audio":"./voice/02.mp3","times":[[0.15,7.809,14.609],[14.609,20.048,25.706],[25.706,30.598,35.687],[35.687,40.633,45.777],[45.777,50.588,55.591],[55.591,60.153,64.258]]},{"name":"资本结构的意义","brief":"资本结构有什么意义？","story":"开店花 10 万，自己出 6 万，借 4 万。多借可能省成本，也会增加还款压力。","hook":"借多少才合适？降成本，用杠杆，控风险，提价值。","lines":[["钱怎么配","资本结构","指各种资本的构成及比例，如长期债务与股权的比例。"],["花费","降低成本","借款利息可以按规定抵税，适度举债能降低资本成本。"],["多赚","杠杆利益","投资报酬率高于借款利率时，适度举债可提高股东收益。"],["还得起","控制风险","借款要量力而行，债务负担要与偿债能力相适应。"],["最终目的","企业价值","合理权衡收益和风险，有助于提高企业价值。"]],"note":"开头交代“各类资本的构成和比例”，再写四个作用。借款有利的条件别漏掉。","id":3,"question":"简述资本结构的意义。","audio":"./voice/03.mp3","times":[[0.15,6.085,12.257],[12.257,18.3,24.585],[24.585,31.094,37.863],[37.863,44.327,51.05],[51.05,57.182,63.56],[63.56,69.418,73.918]]},{"name":"投资为什么看现金","brief":"投资决策为什么用现金流量？","story":"今天赊销 1 万元，下月才收款。账上已经有收入，今天却拿不出这笔钱还债。","hook":"钱哪天到？真到账吗？好比较吗？算全了吗？","lines":[["哪天收","时间价值","按实际收付时间折现，便于比较不同时点的款项。"],["真到账吗","实际收付","赊销未必收到钱，折旧也不需要当期付钱。"],["好比较吗","客观比较","现金收付受会计方法的影响较小，比较项目更客观。"],["算全了吗","覆盖全过程","能计入初始投入、经营收支和期末回收。"]],"note":"举例时说“有收入未必收到钱，有费用未必付出钱”，再举赊销和折旧。","id":4,"question":"为什么投资决策中使用现金流量？","audio":"./voice/04.mp3","times":[[0.15,5.747,11.567],[11.567,17.818,24.319],[24.319,29.887,35.678],[35.678,42.136,48.851],[48.851,54.467,58.967]]},{"name":"非折现指标","brief":"非折现现金流量指标有哪些？","story":"设备花了 60 万元，每年净流入 20 万元。60 除以 20，3 年回本。反过来，20 除以 60，年均回报约 33.33%。","hook":"不折现，问两句。多久回本？平均每年回报多少？","lines":[["算不算时间","共同特点","非折现指标也叫静态指标，不考虑资金的时间价值。"],["多久回本","投资回收期","收回初始投资所需的时间，通常越短越好。"],["每年一样","等额时","回收期等于初始投资额除以年净现金流量。"],["每年不一样","不等额时","逐年累计净现金流量，直到收回全部投资。"],["年均回报","平均报酬率","用年均净现金流量除以初始投资额，通常越高越好。"]],"note":"这里按原稿的现金流量口径算平均报酬率。若题目指定会计收益口径，改用年均净利润和指定的投资基数。回收期忽略回本后的现金流。","id":5,"question":"简述投资分析中的非折现现金流量指标。","audio":"./voice/05.mp3","times":[[0.15,5.848,11.774],[11.774,18.132,24.745],[24.745,30.702,36.897],[36.897,42.118,47.548],[47.548,52.979,58.627],[58.627,65.34,69.84]]},{"name":"优先股与普通股","brief":"优先股比普通股有哪些特点？","story":"把自己当成优先股股东。分红能排前面，公司清算也能排在普通股前面，但投票通常受限制。","hook":"两优先，一受限。清算先还债，再分优先股，最后普通股。","lines":[["分红谁先","股利分配","优先股先于普通股分红，股息率通常较固定。"],["清算谁先","清算受偿","先偿还债权人，再分给优先股，最后分给普通股。"],["谁能投票","表决权","普通股通常有表决权，优先股的表决权一般受限。"]],"note":"“优先”是和普通股比。清算时，债权人仍排在优先股股东前面。","id":6,"question":"优先股在股利分配、清算受偿和表决权方面相比于普通股各有什么特点？","audio":"./voice/06.mp3","times":[[0.15,6.916,13.716],[13.716,19.478,25.47],[25.47,32.19,38.99],[38.99,44.967,49.467]]},{"name":"赊销的三项成本","brief":"赊销时，应收账款有哪些成本？","story":"你卖了 100 元的货，顾客说下个月再付。今天你拿不到钱，得花精力催他，还可能收不回来。","hook":"钱被占，得催账，收不回。","lines":[["钱被占","机会成本","货款没收回，占用的资金本可以赚取其他收益。"],["得催账","管理成本","调查信用、记账和催收都要花钱。"],["收不回","坏账成本","顾客无力或拒绝付款，企业会遭受损失。"]],"note":"考场先写“机会成本、管理成本、坏账成本”，再给每个词补一句解释。","id":7,"question":"制定赊销政策时，应收账款应考虑哪些成本？","audio":"./voice/07.mp3","times":[[0.15,2.959,5.881],[5.881,11.725,17.802],[17.802,22.607,27.604],[27.604,33.042,37.542]]},{"name":"银行短期借款","brief":"银行短期借款有哪些优缺点？","story":"店里急着进货，向银行借三个月。钱来得快，也能商量怎么还。代价是付息、满足条件、按时还款。","hook":"到账快，好商量。要付息，限制多，还款急。","lines":[["到账快","筹资快","符合条件时，企业能较快取得资金。"],["好商量","弹性好","金额、期限和还款方式可以协商。"],["要付息","成本较高","与无息商业信用相比，要付利息，有时还要付手续费。"],["限制多","限制条件多","银行可能要求担保，或限制资金用途。"],["还款急","偿债压力大","借款期限短，资金回笼慢时还款压力大。"]],"note":"先写两个优点，再写三个缺点。每一点想一件去银行借款时会遇到的事。","id":8,"question":"银行短期借款的优缺点有哪些？","audio":"./voice/08.mp3","times":[[0.15,5.522,11.109],[11.109,15.985,21.056],[21.056,25.868,30.871],[30.871,37.677,44.477],[44.477,49.981,55.705],[55.705,61.388,65.888]]},{"name":"股利政策","brief":"什么是股利政策？主要包括什么？","story":"公司赚了钱，先定留多少、分多少。决定分红后，还得把分法、比例、每股金额和日期说清楚。","hook":"先定分与留。用什么分，分几成，每股多少，哪天分？","lines":[["先定分与留","股利政策","股利政策决定利润留多少、分多少，以及怎样分。"],["用什么分","分配形式","选择发现金股利、股票股利等。"],["分几成","股利支付率","决定普通股股东应得的净利润中，有几成用于分红。"],["每股多少","每股股利","确定每一股普通股能分到的金额。"],["哪天分","分配时间","决定一年分几次，哪天登记股权，哪天发放股利。"]],"note":"“分几成”答比例，“每股多少”答金额。它们是两个不同的要点。","id":9,"question":"什么是股利政策？股利政策主要包括哪些内容？","audio":"./voice/09.mp3","times":[[0.15,6.105,12.298],[12.298,18.473,24.896],[24.896,29.441,34.168],[34.168,40.473,47.03],[47.03,51.306,55.753],[55.753,62.096,66.596]]},{"name":"股票分割和股票股利","brief":"股票分割和股票股利有什么异同？","story":"手里有 100 股。每股拆成两股，或每 10 股送 10 股，都会变成 200 股。股数翻倍，财富并不会自动翻倍。","hook":"股数多，权益总额不变。拆股降面值，送股增股本。","lines":[["两者都怎样","共同点","股数增加，不付现金，持股比例和股东权益总额不变。"],["每股的变化","每股指标","其他条件不变，每股市价和每股收益会相应降低。"],["拆股","股票分割","每股面值降低，股本总额和权益内部结构不变。"],["送股","股票股利","每股面值不变，留存收益转入股本等项目，股本增加。"]],"note":"这里比较面额股。股本只是股东权益的一部分，所以送股时股本增加，股东权益总额仍可不变。","id":10,"question":"比较分析股票分割与股票股利的异同。","audio":"./voice/10.mp3","times":[[0.15,5.727,11.527],[11.527,17.942,24.613],[24.613,30.722,37.075],[37.075,42.853,48.863],[48.863,55.418,59.918]]}]</script>
+<script>
+(()=>{
+'use strict';
+const $=sel=>document.querySelector(sel);
+const $$=sel=>Array.from(document.querySelectorAll(sel));
+const data=JSON.parse($('#content').textContent);
+const order=[7,8,2,6,9,3,1,4,5,10];
+const key='finance.exam.practice.zh.v1.short.v1';
+const pad=n=>String(n).padStart(2,'0');
+const byNo=n=>data[n-1];
+const el=(tag,cls='',text='')=>{
+  const node=document.createElement(tag);
+  node.className=cls;
+  if(text)node.textContent=text;
+  return node;
+};
+function icon(name){
+  const ns='http://www.w3.org/2000/svg';
+  const s=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');
+  s.setAttribute('class','ic');s.setAttribute('aria-hidden','true');
+  u.setAttribute('href','#s-'+name);s.append(u);return s;
+}
+function caption(b,words,symbol){
+  b.replaceChildren();
+  if(symbol && symbol!=='next')b.append(icon(symbol));
+  b.append(words);
+  if(symbol==='next')b.append(icon(symbol));
+}
+function button(id,cls,txt,handler,symbol){
+  const b=el('button',cls);b.type='button';if(id)b.id=id;
+  caption(b,txt,symbol);b.onclick=handler;
+  return b;
+}
+let disk={};
+try{disk=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(_){$('#storage').hidden=false}
+const stored=k=>Array.isArray(disk[k])?disk[k].filter(n=>order.includes(n)):[];
+const known=new Set(stored('known')), later=new Set(stored('later').filter(n=>!known.has(n)));
+let queue=Array.from(new Set([...stored('queue'),...order])).filter(n=>!known.has(n));
+let blind=disk.blind===true;
+const linkId=()=>{const n=Number(location.hash.slice(1));return order.includes(n)?n:0};
+let now=linkId()||(order.includes(disk.now)?disk.now:queue[0]||7);
+const modes=['read','hint','solo','check'];
+let step=(!linkId() || now===disk.now)&&modes.includes(disk.step)?disk.step:blind?'solo':'read';
+if(disk.step==='done' && known.size===10&&!linkId())step='done';
+let startBlind=false;
+const rows=$('#lessonBody'),actions=$('#buttons');
+function save(){
+  try{localStorage.setItem(key,JSON.stringify({now,step,blind,queue,known:[...known],later:[...later]}))}
+  catch(_){$('#storage').hidden=false}
+}
+function hideList(){
+  $('#choose').setAttribute('aria-expanded','false');
+  $('#directory').classList.remove('open');
+  document.body.classList.remove('menu-open');
+}
+$('#choose').onclick=()=>{
+ const open=$('#directory').classList.toggle('open');
+ $('#choose').setAttribute('aria-expanded',String(open));
+ document.body.classList.toggle('menu-open',open);
+ if(open&&!audio.paused)playToggle();
+ window.scrollTo(0,0);
+};
+function nav(){
+  const list=$('#questions');list.replaceChildren();
+  for(const q of data){
+    const b=button('item-'+q.id,'','',()=>pick(q.id));
+    const status=known.has(q.id)?'会背':later.has(q.id)?'再背':'';
+    b.setAttribute('aria-label','第 '+q.id+' 题，'+q.name+(status?'，'+status:''));
+    if(q.id===now&&step!=='done')b.setAttribute('aria-current','true');
+    b.append(el('span','qno',pad(q.id)),el('span','qname',q.name),el('span','qflag'+(later.has(q.id)?' later':''),status));
+    list.append(b);
+  }
+  $('#due').disabled=later.size===0;
+  caption($('#due'),'再背一次 · '+later.size+' 题','retry');
+  $('#count').value=known.size;
+  $('#status').textContent='已会 '+known.size+' / 10';
+  $('#prev').disabled=now===1;
+  $('#next').disabled=now===10;
+}
+function saveAddress(){
+  const suffix=step==='done'?'':'#'+now;
+  try{history.replaceState(null,'',location.href.split('#')[0]+suffix)}catch(_){}
+}
+function pick(n,mode=blind?'solo':'read'){
+  if(!order.includes(n))return;
+  now=n;step=mode;
+  saveAddress();render();save();
+}
+function go(mode){pick(now,mode)}
+$('#prev').onclick=()=>pick(now-1);
+$('#next').onclick=()=>pick(now+1);
+$('#due').onclick=()=>{const n=queue.find(q=>later.has(q));if(n)pick(n,'hint')};
+$$('[data-step]').forEach(b=>b.onclick=()=>go(b.dataset.step));
+matchMedia('(min-width:60rem)').addEventListener('change',hideList);
+window.addEventListener('hashchange',()=>{
+ const n=linkId();if(n&&n!==now)pick(n);
+});
+function mark(pass){
+  const last=now;
+  queue=queue.filter(n=>n!==last);
+  if(pass){later.delete(last);known.add(last)}
+  else{
+    known.delete(last);later.add(last);
+    queue.splice(Math.min(2,queue.length),0,last);
+  }
+  if(!queue.length){
+    step='done';saveAddress();render();save();
+    return;
+  }
+  const next=queue[0];
+  pick(next,next===last?'read':blind?'solo':later.has(next)?'hint':'read');
+  $('#alert').textContent='第 '+last+' 题已标为'+(pass?'会背':'再背')+'，现在是第 '+now+' 题。';
+}
+function askReset(onlyQuestions){
+ startBlind=onlyQuestions;$('#restart').showModal();
+}
+$('#reset').onclick=()=>askReset(false);
+$('#againAll').onclick=()=>askReset(true);
+$('#cancel').onclick=()=>$('#restart').close();
+$('#confirm').onclick=()=>{
+  $('#restart').close();
+  later.clear();known.clear();queue=order.slice();blind=startBlind;pick(7);
+};
+// 音频逐句停顿，让学习者口头复述。浏览器不调用麦克风。
+const audio=$('#voice');
+let soundId=null,limit=-1,paused=false,ended=false,currentPart=-1,soundKey=0;
+function unmark(){
+  $$('.talk.active').forEach(n=>n.classList.remove('active','your-turn'));
+}
+function resetSound(){
+  soundKey++;
+  audio.pause();
+  soundId=null;limit=-1;paused=false;ended=false;currentPart=-1;
+  audio.removeAttribute('src');audio.load();
+  $('#playback').hidden=true;$('#soundWarning').hidden=true;
+  unmark();
+}
+function updateSound(){
+  if(step!=='read'||soundId!==now||ended)return;
+  const times=byNo(now).times,t=audio.currentTime;
+  if(limit>=0&&t>=times[limit][2]-.1){finishSound();return}
+  let i=times.findIndex(z=>t<z[2]);
+  if(i===-1)i=times.length-1;
+  const waiting=t>=times[i][1]+.08;
+  const here=$('#speak-'+i);
+  if(!here)return;
+  if(i!==currentPart){
+    unmark();currentPart=i;here.classList.add('active');
+    if(!audio.paused){
+     const rect=here.getBoundingClientRect(),head=$('header').getBoundingClientRect().bottom;
+     const lower=Math.min(window.innerHeight,$('#controls').getBoundingClientRect().top);
+     if(rect.bottom>lower-8||rect.top<head+7)here.scrollIntoView({block:'center'});
+    }
+  }
+  here.classList.toggle('your-turn',waiting);
+  $('#playback').classList.toggle('wait',waiting&&!paused);
+  $('#timing').textContent=(i?'第 '+i+' 点':'记忆句')+' · '+(paused?'已暂停':waiting?'轮到你读':'听我读');
+  $('#progress').value=100*t/times[times.length-1][2];
+}
+function finishSound(){
+  audio.pause();ended=true;limit=-1;currentPart=-1;paused=false;
+  $('#playback').hidden=true;unmark();
+  if($('#play'))caption($('#play'),'再听一遍','sound');
+}
+function soundError(k){
+  if(k!==soundKey||step!=='read'||now!==soundId)return;
+  finishSound();soundId=null;$('#soundWarning').hidden=false;
+  caption($('#play'),'重试播放','sound');
+}
+function startSound(index=-1){
+  const q=byNo(now),serial=++soundKey;
+  const resume=index===-1&&soundId===now&&paused&&!ended;
+  if(!resume){
+    audio.pause();unmark();currentPart=-1;limit=index;
+    if(soundId!==now){audio.src=q.audio;soundId=now}
+    const offset=index<0?0:Math.max(0,q.times[index][0]-.07);
+    try{audio.currentTime=offset}catch(_){}
+    if(offset>0&&audio.readyState<1){
+      audio.addEventListener('loadedmetadata',()=>{
+        if(serial===soundKey)audio.currentTime=offset;
+      },{once:true});
+    }
+  }
+  paused=false;ended=false;$('#soundWarning').hidden=true;$('#playback').hidden=false;
+  $('#timing').textContent='准备播放';$('#progress').value=0;
+  caption($('#play'),'暂停','pause');
+  try{
+   const task=audio.play();
+   if(task)task.then(()=>{if(serial===soundKey)updateSound()}).catch(()=>soundError(serial));
+  }catch(_){soundError(serial)}
+}
+function playToggle(){
+  if(!audio.paused&&now===soundId){
+    audio.pause();paused=true;caption($('#play'),'继续跟读','play');updateSound();
+  } else startSound();
+}
+audio.addEventListener('timeupdate',updateSound);
+audio.addEventListener('ended',finishSound);
+audio.addEventListener('error',()=>{if(soundId===now)soundError(soundKey)});
+audio.addEventListener('pause',()=>{
+ if(soundId===now&&!ended&&audio.paused&&!audio.ended&&$('#play')){
+   paused=true;caption($('#play'),'继续跟读','play');updateSound();
+ }
+});
+$('#again').onclick=()=>{paused=false;startSound()};
+window.addEventListener('pagehide',()=>{if(!audio.paused)audio.pause()});
+
+function learn(q){
+ const story=el('p','explain',q.story);
+ const hook=el('div','hook talk');hook.id='speak-0';
+ hook.append(el('small','','先记这一句'),el('b','',q.hook));
+ rows.append(story,hook);
+ const ol=el('ol','map');
+ q.lines.forEach(([a,k,b],i)=>{
+   const li=el('li','point talk');li.id='speak-'+(i+1);
+   const head=el('div','point-key');
+   head.append(el('span','tag',a),icon('next'),el('strong','term',k));
+   const speak=button('line-'+(i+1),'lineplay','',()=>startSound(i+1),'sound');
+   speak.setAttribute('aria-label','单独听第 '+(i+1)+' 点，'+k);speak.title='只听这一点';
+   li.append(head,el('p','point-meaning',b),speak);ol.append(li);
+ });
+ rows.append(ol);
+ const detail=el('p','detail');
+ detail.append(el('strong','','答题提醒'),q.note);rows.append(detail);
+ actions.append(button('play','secondary','逐句跟读',playToggle,'sound'),button('cover','primary','遮住试背',()=>go('hint'),'next'));
+}
+function prompted(q){
+ rows.append(el('p','lead','先看左边，用自己的话说出术语和理由。卡在哪一行，就点哪一行。'));
+ const list=el('ol','map');
+ q.lines.forEach(([cue,k,body],i)=>{
+   const li=el('li','hintpoint'),b=button('peek-'+(i+1),'peek','');
+   const word=el('span','reveal','看答案'),explain=el('p','point-meaning',body);
+   explain.hidden=true;explain.id='hint-'+(i+1);
+   b.append(el('span','counter',pad(i+1)),el('span','',cue),word);
+   b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',explain.id);
+   b.onclick=()=>{
+     const showing=explain.hidden;
+     word.textContent=showing?k:'看答案';
+     b.setAttribute('aria-expanded',String(showing));explain.hidden=!showing;
+   };
+   li.append(b,explain);list.append(li);
+ });
+ rows.append(list);
+ actions.append(button('backToLearn','secondary','再读一遍',()=>go('read'),'retry'),button('noHelp','primary','藏起提示',()=>go('solo'),'next'));
+}
+function solo(q){
+ const prompt=el('div','test');
+ prompt.append(el('h3','','现在只看题目，自己说一遍。'),el('p','','先说关键词，再给每个词补一句解释。意思说得对就行，不用逐字背。'));
+ rows.append(prompt);
+ actions.append(button('needHint','secondary','给我提示',()=>go('hint'),'eye'),button('reveal','primary','对照答案',()=>go('check'),'next'));
+}
+function check(q){
+ rows.append(el('p','lead','对照下面的参考写法，看看自己漏了哪个词、哪层意思。'));
+ const ol=el('ol','map');
+ q.lines.forEach(([,k,b],i)=>{
+   const li=el('li','answer');
+   li.append(el('span','counter',pad(i+1)),el('strong','term',k),el('p','point-meaning',b));ol.append(li);
+ });
+ rows.append(ol);
+ const note=el('p','detail');
+ note.append(el('strong','','再想一遍'),q.hook);rows.append(note);
+ rows.append(button('retry','try-again','再遮住，马上试一次',()=>go('solo')));
+ actions.append(button('later','secondary','还不熟',()=>mark(false),'retry'),button('mastered','primary',known.size>=9&&!known.has(now)?'会背了':'会了，下一题',()=>mark(true),'tick'));
+}
+function render(focus=true){
+ resetSound();hideList();nav();
+ rows.replaceChildren();actions.replaceChildren();
+ const done=step==='done';
+ $('#lesson').hidden=done;$('#done').hidden=!done;
+ if(!done){
+   const q=byNo(now);
+   $('#number').textContent='第 '+pad(now)+' 题';
+   $('#question').textContent=q.question;
+   document.title='第 '+now+' 题 · '+q.name+' | 财务管理简答题带背';
+   $$('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.step===(step==='check'?'solo':step))));
+   ({read:learn,hint:prompted,solo,check})[step](q);
+ } else document.title='本轮完成 | 财务管理简答题带背';
+ if(focus)(done?$('#done h2'):$('#question')).focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+render(false);
+})();
+</script>
+<script>if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});</script>
+</body>
+</html>
